@@ -1,0 +1,96 @@
+<!-- hero.component.html -->
+<!-- ─────────────────────────────────────────────────────────
+  Structure:
+    .hero-wrapper       → full viewport container, beach bg
+      canvas#waveCanvas → Three.js draws here (covers the sea half)
+      .hero-nav         → TIDELINE logo + nav links
+      .hero-content     → PURE WAVE headline + subtitle + CTA
+      .hero-scroll-hint → animated ↓ hint at the bottom
+──────────────────────────────────────────────────────────── -->
+
+<section class="hero-wrapper">
+
+  <!-- ── THREE.JS CANVAS ─────────────────────────────────
+    #waveCanvas is grabbed by @ViewChild in the component.
+    The canvas sits behind all other content (z-index: 0).
+    Three.js renders the wave scene directly onto this element.
+    alpha: true on the renderer means the CSS background
+    of .hero-wrapper shows through where the wave isn't.
+  ──────────────────────────────────────────────────────── -->
+  <canvas #waveCanvas class="wave-canvas"></canvas>
+
+  <!-- ── NAVIGATION ──────────────────────────────────────
+    Simple top bar. Position: fixed so it stays visible
+    as the wave scene scrolls away.
+  ──────────────────────────────────────────────────────── -->
+  <nav class="hero-nav">
+    <span class="hero-nav__logo">TIDELINE</span>
+    <ul class="hero-nav__links">
+      <li><a href="#boards">Shop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO CONTENT ────────────────────────────────────
+    Centered in the hero, slightly above middle.
+    [class.is-hidden] adds the CSS fade-out class when
+    heroVisible becomes false (user scrolled past hero).
+
+    The headline uses two <span> elements so we can animate
+    each word independently — PURE slides from left,
+    WAVE slides from right.
+  ──────────────────────────────────────────────────────── -->
+  <div class="hero-content" [class.is-hidden]="!heroVisible">
+
+    <!-- eyebrow label above the headline -->
+    <p class="hero-eyebrow">Handcrafted · Mediterranean spirit</p>
+
+    <!-- the big two-word headline -->
+    <h1 class="hero-headline">
+      <span class="hero-headline__word hero-headline__word--left">PURE</span>
+      <span class="hero-headline__word hero-headline__word--right">WAVE</span>
+    </h1>
+
+    <!-- subtitle -->
+    <p class="hero-subtitle">
+      Premium surfboards shaped by hand.<br>
+      Built for every break.
+    </p>
+
+    <!-- CTA buttons -->
+    <div class="hero-ctas">
+      <a href="#boards" class="btn btn--primary">Shop boards</a>
+      <a href="#about"  class="btn btn--ghost">Our story</a>
+    </div>
+
+  </div>
+
+  <!-- ── SCROLL HINT ──────────────────────────────────────
+    Small animated indicator at the bottom of the hero.
+    Bounces up and down via CSS animation.
+    Fades out once the user starts scrolling.
+  ──────────────────────────────────────────────────────── -->
+  <div class="hero-scroll-hint" [class.is-hidden]="!heroVisible">
+    <span class="hero-scroll-hint__label">scroll to explore</span>
+    <div class="hero-scroll-hint__arrow">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+           xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M10 3v14M4 11l6 6 6-6"
+              stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+</section>
+
+<!-- ── CARDS SECTION SPACER ────────────────────────────────
+  This empty div creates the scroll distance that drives the
+  wave animation. The hero-wrapper is position: fixed, so
+  without this spacer the page wouldn't scroll at all.
+
+  height: 100vh = exactly one viewport height of scroll travel.
+  After scrolling past this, the cards section appears.
+──────────────────────────────────────────────────────────── -->
+<div class="hero-scroll-spacer" aria-hidden="true"></div>
