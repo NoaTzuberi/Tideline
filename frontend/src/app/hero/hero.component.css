@@ -1,18 +1,7 @@
 /* hero.component.css */
-/* ─────────────────────────────────────────────────────────────
-   Palette from the reference photo:
-   Sand:         #f0ede8  — warm white beach
-   Shallow sea:  #7dd8d0  — clear turquoise near shore
-   Deep:         #2aabbf  — richer blue deeper water
-   Deep ocean:   #0a4a5e  — dark teal for text
-   Foam:         #ffffff  — wave crests
-──────────────────────────────────────────────────────────── */
-
 
 /* ════════════════════════════════════════════════════════
-   HERO WRAPPER
-   position: fixed so hero stays in place while the spacer
-   below creates scrollable height.
+   HERO WRAPPER — shader paints both sand + ocean
 ═══════════════════════════════════════════════════════════ */
 .hero-wrapper {
   position: fixed;
@@ -21,25 +10,12 @@
   height: 100vh;
   overflow: hidden;
   z-index: 0;
-
-  /* Beach / ocean split — recreates the reference photo:
-     left ~32% = warm sandy beach
-     right ~68% = turquoise ocean */
-  background: linear-gradient(
-    105deg,
-    #f0ede8  0%,
-    #f0ede8  30%,
-    #c8e8e2  34%,
-    #7dd8d0  40%,
-    #2aabbf  65%,
-    #1a7a8a  100%
-  );
+  background: #eae5de; /* sand fallback while shader loads */
 }
 
-
 /* ════════════════════════════════════════════════════════
-   WAVE CANVAS
-   Three.js draws here. Sits above bg, below content.
+   WAVE CANVAS — fills entire viewport
+   Shader handles the sand/water split internally
 ═══════════════════════════════════════════════════════════ */
 .wave-canvas {
   position: absolute;
@@ -48,73 +24,63 @@
   height: 100%;
   z-index: 1;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
 }
 
-
 /* ════════════════════════════════════════════════════════
-   NAVIGATION
+   NAVIGATION — over the sand (top of screen)
 ═══════════════════════════════════════════════════════════ */
 .hero-nav {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 0; left: 0; right: 0;
   z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 40px;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom: 0.5px solid rgba(255, 255, 255, 0.15);
+  padding: 22px 48px;
 }
 
 .hero-nav__logo {
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: 15px;
+  font-size: 24px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #ffffff;
-  text-shadow: 0 1px 8px rgba(10, 74, 94, 0.3);
+  letter-spacing: 0.12em;
+  color: #1a3d4a;
   cursor: pointer;
 }
 
 .hero-nav__links {
   list-style: none;
-  margin: 0;
-  padding: 0;
+  margin: 0; padding: 0;
   display: flex;
-  gap: 28px;
+  gap: 32px;
 }
 
 .hero-nav__links li a {
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: 13px;
+  font-size: 22px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(26, 61, 74, 0.6);
   text-decoration: none;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   transition: color 0.2s ease;
 }
 
-.hero-nav__links li a:hover {
-  color: #ffffff;
-}
-
+.hero-nav__links li a:hover { color: #1a3d4a; }
 
 /* ════════════════════════════════════════════════════════
    HERO CONTENT
-   Centered horizontally, ~40% from top
+   Top ~35% is sand in the shader, so we center content there.
+   The headline sits on the sand — dark colors for contrast.
 ═══════════════════════════════════════════════════════════ */
 .hero-content {
   position: absolute;
   z-index: 10;
-  top: 40%;
+  /* center in the sand area = top 38% of viewport */
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  /* push it up so it lands in the sand half */
+  margin-top: -18vh;
   text-align: center;
   width: 100%;
   padding: 0 24px;
@@ -123,65 +89,56 @@
 
 .hero-content.is-hidden {
   opacity: 0;
-  transform: translate(-50%, -60%);
+  transform: translate(-50%, -50%) translateY(-20px);
   pointer-events: none;
 }
-
 
 /* ── EYEBROW ─────────────────────────────────────────── */
 .hero-eyebrow {
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
-  margin: 0 0 16px;
+  color: rgba(26, 61, 74, 0.45);
+  margin: 0 0 10px;
   animation: fadeUp 0.8s ease 0.2s both;
 }
 
-
-/* ── HEADLINE ────────────────────────────────────────── */
+/* ── HEADLINE — big and dark on sand ────────────────── */
 .hero-headline {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(72px, 14vw, 160px);
+  font-size: clamp(60px, 10vw, 130px);
   font-weight: 900;
-  line-height: 0.88;
-  color: #ffffff;
-  margin: 0 0 24px;
+  line-height: 0.9;
+  margin: 0 0 16px;
   letter-spacing: -0.02em;
-  text-shadow:
-    0 2px 0   rgba(10, 74, 94, 0.15),
-    0 8px 32px rgba(10, 74, 94, 0.2);
 }
 
-.hero-headline__word {
-  display: block;
-}
+.hero-headline__word { display: block; }
 
 .hero-headline__word--left {
+  color: #1a3d4a;
   animation: slideFromLeft 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
 
 .hero-headline__word--right {
-  animation: slideFromRight 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
-  color: rgba(255, 255, 255, 0.88);
+  color: #1a8a9a;
+  animation: slideFromRight 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
 }
-
 
 /* ── SUBTITLE ────────────────────────────────────────── */
 .hero-subtitle {
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: clamp(14px, 1.8vw, 18px);
+  font-size: clamp(13px, 1.4vw, 16px);
   font-weight: 400;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.72);
-  margin: 0 0 32px;
+  color: rgba(26, 61, 74, 0.55);
+  margin: 0 0 24px;
   animation: fadeUp 0.8s ease 0.5s both;
 }
 
-
-/* ── CTA BUTTONS ─────────────────────────────────────── */
+/* ── BUTTONS ─────────────────────────────────────────── */
 .hero-ctas {
   display: flex;
   align-items: center;
@@ -194,48 +151,40 @@
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  padding: 13px 28px;
+  letter-spacing: 0.03em;
+  padding: 12px 26px;
   border-radius: 999px;
   text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
   border: none;
   display: inline-block;
 }
 
-.btn:hover {
-  transform: translateY(-2px);
-}
-
-.btn:active {
-  transform: translateY(0);
-}
+.btn:hover  { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
 
 .btn--primary {
-  background: #ffffff;
-  color: #0a4a5e;
-  box-shadow: 0 4px 20px rgba(10, 74, 94, 0.2);
+  background: #1a3d4a;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(26, 61, 74, 0.28);
 }
-
 .btn--primary:hover {
-  box-shadow: 0 8px 28px rgba(10, 74, 94, 0.25);
+  box-shadow: 0 8px 28px rgba(26, 61, 74, 0.38);
 }
 
 .btn--ghost {
   background: transparent;
-  color: #ffffff;
-  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  color: #1a3d4a;
+  border: 1.5px solid rgba(26, 61, 74, 0.3);
 }
-
 .btn--ghost:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.8);
+  border-color: #1a3d4a;
+  background: rgba(26, 61, 74, 0.05);
 }
-
 
 /* ════════════════════════════════════════════════════════
-   SCROLL HINT
+   SCROLL HINT — in the water area, white text
 ═══════════════════════════════════════════════════════════ */
 .hero-scroll-hint {
   position: absolute;
@@ -247,7 +196,7 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.9);
   animation: fadeUp 1s ease 1.2s both;
   transition: opacity 0.4s ease;
 }
@@ -263,82 +212,43 @@
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.3);
 }
 
 .hero-scroll-hint__arrow {
   animation: bounceDown 1.8s ease-in-out infinite;
 }
 
-
 /* ════════════════════════════════════════════════════════
    SCROLL SPACER
-   Creates scrollable height below the fixed hero.
-   200vh = hero height + scroll travel distance.
 ═══════════════════════════════════════════════════════════ */
 .hero-scroll-spacer {
   height: 200vh;
   pointer-events: none;
 }
 
-
 /* ════════════════════════════════════════════════════════
-   KEYFRAME ANIMATIONS
+   KEYFRAMES
 ═══════════════════════════════════════════════════════════ */
 @keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes slideFromLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-60px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(-50px); }
+  to   { opacity: 1; transform: translateX(0); }
 }
-
 @keyframes slideFromRight {
-  from {
-    opacity: 0;
-    transform: translateX(60px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(50px); }
+  to   { opacity: 1; transform: translateX(0); }
 }
-
 @keyframes bounceDown {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(6px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
 }
 
-
-/* ── MOBILE ──────────────────────────────────────────── */
 @media (max-width: 640px) {
-  .hero-nav {
-    padding: 16px 20px;
-  }
-
-  .hero-nav__links {
-    gap: 16px;
-  }
-
-  .hero-ctas {
-    flex-direction: column;
-    gap: 10px;
-  }
+  .hero-nav { padding: 16px 20px; }
+  .hero-nav__links { gap: 16px; }
+  .hero-ctas { flex-direction: column; gap: 10px; }
 }

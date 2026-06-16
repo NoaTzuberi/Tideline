@@ -1,1 +1,30 @@
-<p>boards works!</p>
+<section id="boards" class="boards-container">
+
+  <div class="filters">
+    <button 
+      *ngFor="let cat of categories"
+      (click)="filterCategory(cat)"
+      [class.active]="selectedCategory === cat">
+      {{ cat }}
+    </button>
+  </div>
+
+  <div class="grid">
+    <div class="card" *ngFor="let product of filteredBoards">
+
+      <div class="image">
+        <img [src]="product.image" [alt]="product.name || 'Surfboard'" />
+      </div>
+
+      <div class="info">
+        <h3>{{ product.name }}</h3>
+        <p class="category">{{ product.category?.name }}</p>
+        <p class="price"> ִִִִָָָ₪ {{ product.price }}</p>
+
+        <button class="buy-btn">View Board</button>
+      </div>
+
+    </div>
+  </div>
+
+</section>

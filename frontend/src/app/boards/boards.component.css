@@ -1,0 +1,100 @@
+.boards-container {
+  padding: 40px;
+  background: linear-gradient(to bottom, #d7f2ff, #ffffff);
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+/* FILTER BUTTONS */
+.filters {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.filters button {
+  padding: 14px 26px;
+  border-radius: 25px;
+  border: 1px solid #7ec8e3;
+  background: white;
+  color: #0077a6;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.filters button:hover {
+  background: #bfe9ff;
+}
+
+.filters button.active {
+  background: #0077a6;
+  color: white;
+}
+
+/* GRID */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* CARD */
+.card {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 120, 160, 0.15);
+  transition: transform 0.3s;
+  backdrop-filter: blur(6px);
+  width: 500px;
+  height: 720px;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.image img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+}
+
+.info {
+  padding: 18px;
+  font-size: 18px;
+}
+
+.category {
+  font-size: 16px;
+  color: #0077a6;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 20px;
+  margin: 10px 0;
+  color: #003b5c;
+}
+
+.buy-btn {
+  width: 100%;
+  height: 40px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #00b4db, #0083b0);
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+}
